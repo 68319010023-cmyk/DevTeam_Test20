@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>สินค้าทั้งหมด - ร้านขายอุปกรณ์ไอทีอย่างง่าย</title>
+    <style>
+        body {
+            background-color: #faf5ff;
+            color: #2e2a47;
+            font-family: sans-serif;
+        }
+
+        header {
+            background-color: #ede9fe;
+        }
+
+        nav a {
+            color: #4c1d95;
+            background-color: #f3e8ff;
+        }
+
+        nav a:hover {
+            background-color: #ddd6fe;
+        }
+
+        table {
+            background-color: #ffffff;
+        }
+
+        thead tr {
+            background-color: #e0f2fe;
+            color: #0c4a6e;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #fdf2f8;
+        }
+
+        tbody tr:hover {
+            background-color: #f0fdf4;
+        }
+
+        td:nth-child(4) {
+            color: #0f766e;
+            background-color: #ccfbf1;
+        }
+
+        td:last-child a {
+            background-color: #fbcfe8;
+            color: #831843;
+        }
+
+        td:last-child a:hover {
+            background-color: #f9a8d4;
+        }
+
+        footer {
+            background-color: #ede9fe;
+            color: #4c1d95;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ร้าน IT Simple Shop</h1>
+        <nav>
+            <a href="index.html">หน้าแรก</a> |
+            <a href="products.html">สินค้าทั้งหมด</a> |
+            <a href="register.html">สมัครสมาชิก</a> |
+            <a href="contact.html">ติดต่อเรา</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        <h2>รายการสินค้าทั้งหมด</h2>
+        
+        <table border="1" cellpadding="10" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>รหัสสินค้า</th>
+                    <th>รูปภาพตัวอย่าง</th>
+                    <th>ชื่อสินค้าและรายละเอียด</th>
+                    <th>ราคา (บาท)</th>
+                    <th>การดำเนินการ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>P001</td>
+                    <td><img src="https://via.placeholder.com/100" alt="รูปเมาส์ไร้สาย"></td>
+                    <td>
+                        <strong>เมาส์ไร้สาย (Wireless Mouse)</strong><br>
+                        เชื่อมต่อผ่าน USB 2.4GHz ปรับความเร็วได้ 3 ระดับ
+                    </td>
+                    <td>350</td>
+                    <td><a href="order.html">สั่งซื้อสินค้านี้</a></td>
+                </tr>
+                <tr>
+                    <td>P002</td>
+                    <td><img src="https://via.placeholder.com/100" alt="รูปคีย์บอร์ด"></td>
+                    <td>
+                        <strong>คีย์บอร์ดมีสาย (Mechanical Keyboard)</strong><br>
+                        ปุ่มกด Blue Switch มีไฟ LED สีขาว
+                    </td>
+                    <td>1,200</td>
+                    <td><a href="order.html">สั่งซื้อสินค้านี้</a></td>
+                </tr>
+                <tr>
+                    <td>P003</td>
+                    <td><img src="https://via.placeholder.com/100" alt="รูปหูฟัง"></td>
+                    <td>
+                        <strong>หูฟังครอบหู (Headset)</strong><br>
+                        มีไมโครโฟนในตัว สายยาว 2 เมตร
+                    </td>
+                    <td>590</td>
+                    <td><a href="order.html">สั่งซื้อสินค้านี้</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2026 ร้าน IT Simple Shop - ตัวอย่างการเรียนรู้ HTML</p>
+    </footer>
+
+</body>
+</html>
