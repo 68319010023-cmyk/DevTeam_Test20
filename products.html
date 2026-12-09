@@ -4,61 +4,184 @@
     <meta charset="UTF-8">
     <title>สินค้าทั้งหมด - ร้านขายอุปกรณ์ไอทีอย่างง่าย</title>
     <style>
-        body {
-            background-color: #faf5ff;
-            color: #383450;
-            font-family: sans-serif;
-        }
+    * {
+        box-sizing: border-box;
+    }
 
-        header {
-            background-color: #ede9fe;
-        }
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #faf5ff;
+        color: #2e2a47;
+        font-family: "Prompt", "Noto Sans Thai", "Segoe UI", sans-serif;
+        line-height: 1.65;
+    }
 
-        nav a {
-            color: #4c1d95;
-            background-color: #f3e8ff;
-        }
+    header {
+        background-color: #ede9fe;
+        padding: 20px 32px;
+        border-bottom: 1px solid #ddd6fe;
+    }
 
-        nav a:hover {
-            background-color: #ddd6fe;
-        }
+    header h1 {
+        margin: 0 0 10px 0;
+        font-size: 1.65rem;
+        color: #3b0764;
+    }
 
-        table {
-            background-color: #ffffff;
-        }
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
 
-        thead tr {
-            background-color: #e0f2fe;
-            color: #0c4a6e;
-        }
+    nav a {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: #4c1d95;
+        background-color: #f5f3ff;
+        border: 1px solid #ddd6fe;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
 
-        tbody tr:nth-child(even) {
-            background-color: #fdf2f8;
-        }
+    nav a:hover {
+        background-color: #ddd6fe;
+        transform: translateY(-1px);
+    }
 
-        tbody tr:hover {
-            background-color: #f0fdf4;
-        }
+    main {
+        max-width: 1120px;
+        margin: 28px auto;
+        padding: 28px;
+        background-color: #ffffff;
+        border-radius: 18px;
+        border: 1px solid #f3e8ff;
+        box-shadow: 0 10px 28px rgba(109, 40, 217, 0.06);
+    }
 
-        td:nth-child(4) {
-            color: #0f766e;
-            background-color: #ccfbf1;
-        }
+    section,
+    article {
+        background-color: #fdf2f8;
+        border: 1px solid #fbcfe8;
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
 
-        td:last-child a {
-            background-color: #fbcfe8;
-            color: #831843;
-        }
+    h2,
+    h3 {
+        margin-top: 0;
+        color: #3b0764;
+    }
 
-        td:last-child a:hover {
-            background-color: #f9a8d4;
-        }
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-top: 16px;
+        background-color: #ffffff;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid #e9d5ff;
+    }
 
-        footer {
-            background-color: #ede9fe;
-            color: #4c1d95;
-        }
-    </style>
+    th,
+    td {
+        padding: 13px 16px;
+        text-align: left;
+        border-bottom: 1px solid #f3e8ff;
+        vertical-align: middle;
+    }
+
+    thead tr {
+        background-color: #e0f2fe;
+        color: #0c4a6e;
+    }
+
+    th {
+        font-weight: 600;
+        font-size: 0.92rem;
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: #fdf2f8;
+    }
+
+    tbody tr:hover {
+        background-color: #f0fdf4;
+        transition: background-color 0.15s ease;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    td:nth-child(4) {
+        color: #0f766e;
+        background-color: #ccfbf1;
+        font-weight: 600;
+        border-radius: 8px;
+    }
+
+    input,
+    select,
+    textarea {
+        padding: 9px 12px;
+        border-radius: 10px;
+        border: 1px solid #d8b4fe;
+        background-color: #faf5ff;
+        color: #2e2a47;
+        font-family: inherit;
+        font-size: 0.92rem;
+        outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        border-color: #a855f7;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
+    }
+
+    a.btn,
+    button,
+    td:last-child a {
+        display: inline-block;
+        padding: 8px 15px;
+        border-radius: 10px;
+        border: 1px solid #f9a8d4;
+        background-color: #fbcfe8;
+        color: #831843;
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    a.btn:hover,
+    button:hover,
+    td:last-child a:hover {
+        background-color: #f9a8d4;
+        transform: translateY(-1px);
+    }
+
+    footer {
+        margin-top: 36px;
+        padding: 18px 24px;
+        text-align: center;
+        background-color: #ede9fe;
+        color: #4c1d95;
+        font-size: 0.9rem;
+        border-top: 1px solid #ddd6fe;
+    }
+</style>
 </head>
 <body>
 
