@@ -4,59 +4,199 @@
     <meta charset="UTF-8">
     <title>สินค้าทั้งหมด - ร้านขายอุปกรณ์ไอทีอย่างง่าย</title>
     <style>
-        body {
-            background-color: #faf5ff;
-            color: #383450;
-            font-family: sans-serif;
+        /* รีเซ็ตค่าเริ่มต้นและตั้งค่าฟอนต์ */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.65;
+            background-color: #fdf8f5;
+            color: #2d2638;
+            max-width: 920px;
+            margin: 28px auto;
+            padding: 0 16px;
+        }
+
+        /* ซ่อนเส้น <hr> เดิม */
+        hr {
+            display: none;
+        }
+
+        /* ส่วนหัวเว็บและแถบเมนูแบบกล่องรวมด้านบน */
         header {
-            background-color: #ede9fe;
+            background-color: #e9e2f8;
+            color: #2c1e4a;
+            padding: 28px 24px 22px;
+            border-radius: 16px 16px 0 0;
+            text-align: center;
+            border: 1px solid #d8cef0;
+            border-bottom: none;
+        }
+
+        header h1 {
+            font-size: 1.9rem;
+            letter-spacing: 0.3px;
+            color: #251743;
+            margin-bottom: 16px;
+        }
+
+        /* แถบเมนูนำทาง */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background-color: #f6f2fc;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid #dfd6f3;
+            color: transparent; /* ซ่อนเครื่องหมาย | ที่คั่นระหว่างลิงก์ */
         }
 
         nav a {
-            color: #4c1d95;
-            background-color: #f3e8ff;
+            color: #3b2863;
+            text-decoration: none;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
         }
 
         nav a:hover {
-            background-color: #ddd6fe;
+            background-color: #ffd9d2;
+            color: #6e271d;
+            transform: translateY(-1px);
         }
 
-        table {
+        /* ส่วนเนื้อหาหลัก */
+        main {
             background-color: #ffffff;
+            padding: 32px 28px;
+            border-left: 1px solid #e6dff5;
+            border-right: 1px solid #e6dff5;
+        }
+
+        main h2 {
+            font-size: 1.4rem;
+            color: #2c1e4a;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f3e8ff;
+        }
+
+        /* ตารางรายการสินค้า */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background-color: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #e6dff5;
+            box-shadow: 0 6px 16px rgba(109, 40, 217, 0.04);
+        }
+
+        th,
+        td {
+            padding: 14px 15px;
+            text-align: left;
+            border-bottom: 1px solid #f3effb;
+            vertical-align: middle;
         }
 
         thead tr {
-            background-color: #e0f2fe;
-            color: #0c4a6e;
+            background-color: #e9e2f8;
+            color: #2c1e4a;
+        }
+
+        th {
+            font-size: 0.92rem;
+            font-weight: 700;
         }
 
         tbody tr:nth-child(even) {
-            background-color: #fdf2f8;
+            background-color: #fff9f5;
         }
 
         tbody tr:hover {
-            background-color: #f0fdf4;
+            background-color: #eefbf2;
+            transition: background-color 0.2s ease;
         }
 
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* รหัสสินค้า */
+        td:first-child {
+            font-weight: 700;
+            color: #5b4b7a;
+            white-space: nowrap;
+        }
+
+        /* รูปภาพตัวอย่างสินค้า */
+        td img {
+            display: block;
+            width: 84px;
+            height: 84px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #e6dff5;
+            background-color: #fdf8f5;
+        }
+
+        /* ชื่อสินค้าและรายละเอียด */
+        td strong {
+            display: inline-block;
+            font-size: 1.02rem;
+            color: #2d2638;
+            margin-bottom: 4px;
+        }
+
+        /* คอลัมน์ราคา */
         td:nth-child(4) {
-            color: #0f766e;
-            background-color: #ccfbf1;
+            font-weight: 700;
+            color: #1b4332;
+            white-space: nowrap;
         }
 
+        /* ปุ่มสั่งซื้อสินค้านี้ */
         td:last-child a {
-            background-color: #fbcfe8;
-            color: #831843;
+            display: inline-block;
+            padding: 8px 14px;
+            background-color: #d8f3dc;
+            color: #1b4332;
+            border: 1px solid #b7e4c7;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: background-color 0.25s ease, transform 0.2s ease;
         }
 
         td:last-child a:hover {
-            background-color: #f9a8d4;
+            background-color: #ffd9d2;
+            border-color: #f4b8ac;
+            color: #6e271d;
+            transform: translateY(-1px);
         }
 
+        /* ส่วนท้ายเว็บ */
         footer {
-            background-color: #ede9fe;
-            color: #4c1d95;
+            background-color: #e9e2f8;
+            color: #4f406e;
+            text-align: center;
+            padding: 18px 20px;
+            border-radius: 0 0 16px 16px;
+            border: 1px solid #d8cef0;
+            border-top: none;
+            font-size: 0.85rem;
         }
     </style>
 </head>
